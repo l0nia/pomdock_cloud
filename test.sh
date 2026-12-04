@@ -64,6 +64,26 @@ for bin in feroxbuster trufflehog gowitness rustscan; do
     fi
 done
 
+# ── Cloud CLIs (setup-pentest.sh: PENTEST_CLOUD, PENTEST_PIP) ─────
+
+section "── Cloud CLIs ──────────────────────────────────"
+
+for bin in aws gcloud gsutil bq az; do
+    if has "$bin"; then
+        pass "$bin  ($(command -v "$bin"))"
+    else
+        fail "$bin not found"
+        info "looked in: $(find_bin "$bin")"
+    fi
+done
+for cmd in "aws --version" "gcloud --version" "az version"; do
+    if $cmd >/dev/null 2>&1; then
+        pass "$cmd runs"
+    else
+        fail "$cmd fails"
+    fi
+done
+
 # ── Apt tools (subset — verify the key ones) ─────────────────────
 
 section "── Apt tools ───────────────────────────────────"

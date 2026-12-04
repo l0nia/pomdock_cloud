@@ -36,6 +36,9 @@ ENV DEBIAN_FRONTEND=noninteractive
 ENV LANG=en_US.UTF-8
 ENV LANGUAGE=en_US:en
 ENV LC_ALL=en_US.UTF-8
+# Keep the cloud CLIs from sending usage data from inside an engagement
+# (gcloud usage reporting is switched off in setup-pentest.sh).
+ENV AZURE_CORE_COLLECT_TELEMETRY=false
 
 # ── Base shell + build deps ───────────────────────────────────────
 # Apt pentest tools are installed here as root (avoids sudo issues in setup-pentest.sh).
